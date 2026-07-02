@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gerenciador Estratégico de Sprint | Conceito Prime</title>
+    <meta
+      name="description"
+      content="Gerenciador Estratégico de Sprint em HTML, CSS e JavaScript puro com persistência local."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Roboto+Slab:wght@700;900&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#dashboard" data-route="dashboard" aria-label="Conceito Prime">
+          <span class="brand-mark" aria-hidden="true">CP</span>
+          <span>
+            <strong>Conceito Prime</strong>
+            <small>Sprint Estratégica</small>
+          </span>
+        </a>
+        <nav class="nav-list" id="navList"></nav>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Gerenciador Estratégico de Sprint</p>
+            <h1 id="viewTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="button secondary" type="button" data-action="export-json">Exportar JSON</button>
+            <button class="button primary" type="button" data-action="new-task">Nova tarefa</button>
+          </div>
+        </header>
+
+        <main class="main" id="mainContent" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <button class="fab" type="button" data-action="new-task" aria-label="Criar nova tarefa">
+      <span aria-hidden="true">+</span>
+    </button>
+
+    <div class="modal-backdrop" id="taskModal" hidden>
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <form id="taskForm">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow">Tarefa</p>
+              <h2 id="modalTitle">Editar tarefa</h2>
+            </div>
+            <button class="icon-button" type="button" data-action="close-modal" aria-label="Fechar">×</button>
+          </div>
+
+          <div class="form-grid">
+            <label class="field field-wide">
+              <span>Título</span>
+              <input id="taskTitle" name="title" type="text" required>
+            </label>
+
+            <label class="field">
+              <span>Categoria</span>
+              <select id="taskCategory" name="category" required></select>
+            </label>
+
+            <label class="field">
+              <span>Prazo</span>
+              <input id="taskDeadline" name="deadline" type="text" required>
+            </label>
+
+            <label class="field">
+              <span>Status</span>
+              <select id="taskStatus" name="status" required></select>
+            </label>
+
+            <fieldset class="field responsible-field field-wide">
+              <legend>Responsáveis</legend>
+              <div class="checkbox-grid" id="taskResponsibles"></div>
+            </fieldset>
+
+            <label class="field field-wide">
+              <span>Observações</span>
+              <textarea id="taskNotes" name="notes" rows="5"></textarea>
+            </label>
+          </div>
+
+          <div class="modal-footer">
+            <div class="modal-danger">
+              <button class="button danger" type="button" data-action="delete-task">Excluir</button>
+              <button class="button secondary" type="button" data-action="duplicate-task">Duplicar</button>
+            </div>
+            <div class="modal-actions">
+              <button class="button secondary" type="button" data-action="close-modal">Cancelar</button>
+              <button class="button primary" type="submit">Salvar</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <input id="importInput" type="file" accept="application/json,.json" hidden>
+  </body>
+</html>
